@@ -1,2 +1,3 @@
 {"time": "2026-12-24 20:00:52", "event": "PLAN", "text": "SHORT BTC 0.00777, stop 48738, planned loss $5.00. Why: trend -0.87; funding: longs pay shorts 0.0013%/hour; book: imbalance -0.40, bid wall 8.32642 @ 48295; flow: sellers in control -0.68, $9,099,767 traded, price -0.10%", "plan": {"size": 0.00777, "limit": 48235.0, "stop": 48738.0, "risk": 4.995189255, "coin": "BTC", "long": false, "opened": 1798142452512}}
 {"time": "2026-12-24 20:00:52", "event": "OPEN", "text": "SHORT BTC 0.00777 at 48300.6, stop 48738"}
+{"time": "2026-12-24 22:27:53", "event": "CLOSE", "text": "BTC -4.50 USD. Reason: stop hit. Loss limit left: $45.50", "pnl": -4.495894687334026}
