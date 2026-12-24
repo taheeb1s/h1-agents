@@ -3,9 +3,26 @@
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 200.0,
-  "pos": null,
-  "last": 0.0
+  "cash": 199.8311170745,
+  "pos": {
+   "coin": "BTC",
+   "size": -0.00777,
+   "entry": 48300.56499356499
+  },
+  "last": -0.1688829255,
+  "fill": 48300.56499356499
  },
- "checked": 1798136199026
+ "checked": 1798142684239,
+ "trade": {
+  "size": 0.00777,
+  "limit": 48235.0,
+  "stop": 48738.0,
+  "risk": 4.995189255,
+  "coin": "BTC",
+  "long": false,
+  "opened": 1798142452512,
+  "entry": 48300.56499356499,
+  "why": "trend -0.87; funding: longs pay shorts 0.0013%/hour; book: imbalance -0.40, bid wall 8.32642 @ 48295; flow: sellers in control -0.68, $9,099,767 traded, price -0.10%",
+  "seen": true
+ }
 }
