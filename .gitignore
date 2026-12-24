@@ -1,0 +1,4 @@
+.env
+state_*.json*
+journal_*.jsonl
+__pycache__/
