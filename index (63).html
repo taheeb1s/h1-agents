@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Paper bot</title>
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#effaf4);--green:light-dark(#00a86b,#00734a);--on:light-dark(#04140d,#fff);--pink:light-dark(#ffd6e0,#4a1f2d);--line:light-dark(#d5dcd8,#23392f);--soft:light-dark(#4c5752,#a9bdb3);--bad:light-dark(#b0123b,#ff8fab);--good:light-dark(#00704a,#4fdca4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",Verdana,sans-serif;overflow-x:clip}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.top>*{padding:clamp(24px,4vw,44px) max(4vw,16px)}
+.green{background:var(--green);color:var(--on)}.pink{background:var(--pink)}
+section{padding:clamp(24px,4vw,44px) max(4vw,16px) 0}section:last-child{padding-bottom:48px}
+h1{font-size:20px;margin:0 0 20px}h2{font-size:28px;line-height:1.1;margin:0 0 16px}
+.big{font-size:clamp(44px,9vw,84px);font-weight:800;line-height:1;margin:0;letter-spacing:-.03em}.mid{font-size:34px;font-weight:800;line-height:1.1;margin:0}
+p{margin:8px 0 0;max-width:68ch}.soft{color:var(--soft)}
+.bar{height:16px;background:light-dark(#fff,#04140d);margin-top:16px}.bar i{display:block;height:100%;background:light-dark(#0b0f0d,#ffd6e0)}
+#coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
+#coins>div{border-top:2px solid var(--ink);padding-top:12px}h3{margin:0;font-size:20px;display:flex;justify-content:space-between}
+article{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}article b{font-size:18px}article p{grid-column:1/-1;margin:0}
+.pnl{font-weight:800;font-size:20px}.up{color:var(--good)}.down{color:var(--bad)}
+@media(max-width:620px){.top{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="top"><div class="green"><h1>Paper bot</h1><p class="big" id="bal">$–</p><p id="sum">Loading…</p><p id="fresh"></p></div>
+<div class="pink"><p class="mid" id="left">–</p><p style="margin-top:4px">left before the bot stops for good</p><div class="bar"><i id="bar"></i></div><p id="pos"></p></div></header>
+<section><h2>What the agents saw last</h2><div id="coins"></div></section>
+<section><h2>Trade journal</h2><div id="trades"></div></section>
+<section><p class="soft">Pretend money on real Hyperliquid prices. The bot checks about every 30 minutes and can only open trades during a check. Results leave out funding payments and don't predict real profit. Not financial advice.</p></section>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const usd = (x, s) => (x < 0 ? "−" : s ? "+" : "") + "$" + Math.abs(+x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const px = x => "$" + (+x).toLocaleString("en-US", { maximumSignificantDigits: x < 1 ? 4 : 6 });
+const when = t => new Date(+t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const name = t => (t.long ? "Bought " : "Shorted ") + esc(t.coin);
+const show = s => {
+  const T = s.trades, won = T.filter(t => t.pnl > 0).length, o = s.open, mins = Math.round((Date.now() - s.updated) / 6e4);
+  $("bal").textContent = usd(s.balance);
+  $("sum").textContent = T.length ? `${usd(s.pnl, 1)} from ${T.length} finished trade${T.length > 1 ? "s" : ""}, ${won} won.` : "No finished trades yet.";
+  $("fresh").textContent = `Last check ${when(s.updated)}.` + (mins > 150 ? " Checks look late: see the Actions tab on GitHub." : "");
+  $("left").textContent = usd(s.left); $("bar").style.width = 100 * s.left / s.limit + "%";
+  $("pos").textContent = s.halted ? "Loss limit used up. The bot has stopped." : o ? `Open: ${o.long ? "bought" : "shorted"} ${o.coin} at ${px(o.entry)}, stop ${px(o.stop)}, ${usd(o.live, 1)} at the last check.` : "No position open.";
+  $("coins").innerHTML = Object.entries(s.coins).map(([c, d]) => `<div><h3><span>${esc(c)}</span><span>${px(d.price)}</span></h3><p><b>Scanner</b> ${d.trend >= .3 ? "rising" : d.trend <= -.3 ? "falling" : "flat"} (${(+d.trend).toFixed(2)})</p><p><b>Funding</b> ${esc(d.funding)}</p><p><b>Book</b> ${esc(d.book)}</p><p><b>Flow</b> ${esc(d.flow)}</p></div>`).join("");
+  $("trades").innerHTML = [...T].reverse().map(t => `<article><b>${name(t)}</b><span class="pnl ${t.pnl < 0 ? "down" : "up"}">${usd(t.pnl, 1)}</span><p>In at ${px(t.entry)} on ${when(t.opened)}, stop ${px(t.stop)}. Out at ${px(t.exit)} on ${when(t.closed)}: ${esc(t.result)}. Planned loss ${usd(t.risk)}.</p><p class="soft">Why: ${esc(t.why)}</p></article>`).join("") || "<p>Trades show up here with the reason for each one. Many checks without a trade is normal.</p>";
+};
+// GitHub Pages does not rebuild for the bot's own commits, so read the saved file straight from the repo
+const own = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || location.hostname;
+const urls = location.hostname.endsWith("github.io") ? [`https://raw.githubusercontent.com/${own}/${repo}/HEAD/data/status.json`, "data/status.json"] : ["data/status.json"];
+const load = async () => {
+  for (const u of urls) try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return show(await r.json()); } catch (e) { console.log(e); }
+  if ($("bal").textContent === "$–") $("sum").textContent = "No results yet. They appear after the bot's first finished check.";
+};
+load(); setInterval(load, 12e4);
+}
+</script></body></html>
