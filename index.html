@@ -1,45 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Paper bot</title>
 <meta name="viewport" content="width=device-width">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0c2a2c">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#effaf4);--green:light-dark(#00a86b,#00734a);--on:light-dark(#04140d,#fff);--pink:light-dark(#ffd6e0,#4a1f2d);--line:light-dark(#d5dcd8,#23392f);--soft:light-dark(#4c5752,#a9bdb3);--bad:light-dark(#b0123b,#ff8fab);--good:light-dark(#00704a,#4fdca4)}
+:root{color-scheme:dark;--bg:#0c2a2c;--panel:#123a3c;--deep:#0a2022;--ink:#eaf3ea;--soft:#c4dcd4;--line:#3d7a74;--orange:#ff8a4a;--mint:#9be8c6;--head:"Chakra Petch",Verdana,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",Verdana,sans-serif;overflow-x:clip}
-.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.top>*{padding:clamp(24px,4vw,44px) max(4vw,16px)}
-.green{background:var(--green);color:var(--on)}.pink{background:var(--pink)}
-section{padding:clamp(24px,4vw,44px) max(4vw,16px) 0}section:last-child{padding-bottom:48px}
-h1{font-size:20px;margin:0 0 20px}h2{font-size:28px;line-height:1.1;margin:0 0 16px}
-.big{font-size:clamp(44px,9vw,84px);font-weight:800;line-height:1;margin:0;letter-spacing:-.03em}.mid{font-size:34px;font-weight:800;line-height:1.1;margin:0}
-p{margin:8px 0 0;max-width:68ch}.soft{color:var(--soft)}
-.bar{height:16px;background:light-dark(#fff,#04140d);margin-top:16px}.bar i{display:block;height:100%;background:light-dark(#0b0f0d,#ffd6e0)}
-#coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px}
-#coins>div{border-top:2px solid var(--ink);padding-top:12px}h3{margin:0;font-size:20px;display:flex;justify-content:space-between}
-article{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}article b{font-size:18px}article p{grid-column:1/-1;margin:0}
-.pnl{font-weight:800;font-size:20px}.up{color:var(--good)}.down{color:var(--bad)}
-@media(max-width:620px){.top{grid-template-columns:minmax(0,1fr)}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(3vw,16px)}
+p{margin:0}h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1}h1{font-size:24px}h2{font-size:30px}h3{font-size:26px}
+section{padding-top:34px}.soft{color:var(--soft);font-size:15px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px 40px;align-items:center;padding-block:32px}
+#bal{font:700 clamp(56px,9vw,104px)/1 var(--head);letter-spacing:-.03em;margin:16px 0 12px}
+.fuel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:24px}.fuel svg{width:min(100%,280px)}.fuel p{flex:1 1 160px}
+#radar{display:block;width:100%;max-width:460px;margin:auto}svg text{font-family:var(--head);font-weight:700;fill:var(--ink)}
+#sweep{transform-origin:240px 240px;animation:turn 9s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#sweep{animation:none}}
+.radar p{text-align:center;margin-top:12px}
+#flight{background:var(--orange);color:#1a0d04;padding-block:24px}#flight p{margin-top:8px}
+.track{position:relative;height:8px;background:#1a0d04;margin:58px 0 14px}
+.track i{position:absolute;top:-8px;width:4px;height:24px;margin-left:-2px;background:#1a0d04}
+.track b{position:absolute;top:-9px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:5px solid #1a0d04}
+.track strong{position:absolute;bottom:26px;white-space:nowrap}
+.ends{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+@media(min-width:760px){.ends .in{position:absolute;transform:translateX(-50%)}}
+#coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px;margin-top:16px}
+#coins>div{background:var(--panel);padding:18px 20px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.agree{margin:4px 0 8px;font-weight:700}.agree.go{color:var(--orange)}
+.m{display:flex;align-items:center;gap:12px;padding:5px 0}.m span{flex:0 0 50px}
+.m div{flex:1;position:relative;height:14px;background:var(--deep)}.m i{position:absolute;top:0;bottom:0}.m div::after{content:"";position:absolute;left:50%;top:-3px;width:2px;height:20px;background:var(--ink)}
+#coins .soft{margin-top:8px}
+article{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}article:first-child{margin-top:12px}
+article>b{font-size:19px}article p{grid-column:1/-1;max-width:78ch}.pnl{font:700 22px/1.3 var(--head)}.up{color:var(--mint)}.down{color:#ffb088}
+footer{padding-block:28px 44px}footer p{max-width:78ch}
 </style></head><body>
-<header class="top"><div class="green"><h1>Paper bot</h1><p class="big" id="bal">$–</p><p id="sum">Loading…</p><p id="fresh"></p></div>
-<div class="pink"><p class="mid" id="left">–</p><p style="margin-top:4px">left before the bot stops for good</p><div class="bar"><i id="bar"></i></div><p id="pos"></p></div></header>
-<section><h2>What the agents saw last</h2><div id="coins"></div></section>
-<section><h2>Trade journal</h2><div id="trades"></div></section>
-<section><p class="soft">Pretend money on real Hyperliquid prices. The bot checks about every 30 minutes and can only open trades during a check. Results leave out funding payments and don't predict real profit. Not financial advice.</p></section>
+<header class="wrap top"><div><h1>Paper bot</h1><p id="bal">$–</p><p id="sum">Loading…</p><p id="fresh"></p>
+<div class="fuel"><svg id="gauge" viewBox="20 20 320 180" role="img" aria-label="Loss limit left"></svg><p id="limit"></p></div></div>
+<div class="radar"><svg id="radar" viewBox="0 0 480 480" role="img" aria-label="Radar showing how close each coin is to a trade"></svg><p>Closer to the center means closer to a trade.</p></div></header>
+<div id="flight"><div class="wrap" id="trip"><h2>Waiting for the first check</h2></div></div>
+<main class="wrap">
+<section><h2>Instruments</h2><p>Right is buying, left is selling. Trend, book and flow must all lean the same way.</p><div id="coins"></div></section>
+<section><h2>Flight log</h2><div id="trades"></div></section>
+</main>
+<footer class="wrap"><p class="soft">Pretend money on real Hyperliquid prices. The bot checks about every 30 minutes and can only open trades during a check. Results leave out funding payments and don't predict real profit. Not financial advice.</p></footer>
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const usd = (x, s) => (x < 0 ? "−" : s ? "+" : "") + "$" + Math.abs(+x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const px = x => "$" + (+x).toLocaleString("en-US", { maximumSignificantDigits: x < 1 ? 4 : 6 });
 const when = t => new Date(+t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-const name = t => (t.long ? "Bought " : "Shorted ") + esc(t.coin);
+const cap = s => { s = String(s ?? ""); return esc(s.charAt(0).toUpperCase() + s.slice(1)); };
+const NEED = [.3, .15, .15], ANGLE = { BTC: 215, ETH: 320, HYPE: 140, DOGE: 35 }; // same cut-offs as settings.py
+
+// How many of trend, book and flow point the trend's way, and how close the rest are
+const read = d => {
+  const v = [+d.trend || 0, +d.book_score || 0, +d.flow_score || 0], side = v[0] < 0 ? -1 : 1;
+  const part = v.map((x, i) => Math.max(0, Math.min(1, x * side / NEED[i])));
+  const n = part.filter(x => x >= 1).length, blocked = (+d.funding_score || 0) * side < -.5;
+  return { v, side, n, blocked, go: n === 3 && !blocked, near: part.reduce((a, b) => a + b) / 3 };
+};
+const at = (deg, r) => [240 + r * Math.cos(deg * Math.PI / 180), 240 - r * Math.sin(deg * Math.PI / 180)].map(x => x.toFixed(1));
+const arc = (f, col) => f <= 0 ? "" : `<path d="M40 180A140 140 0 0 1 ${180 - 140 * Math.cos(Math.PI * f)} ${180 - 140 * Math.sin(Math.PI * f)}" fill="none" stroke="${col}" stroke-width="30"/>`;
+$("radar").innerHTML = `<circle cx="240" cy="240" r="230" fill="#0a2022"/><path id="sweep" d="M240 240L${at(75, 220)}A220 220 0 0 1 ${at(35, 220)}Z" fill="#1f5a57"/>`
+  + [80, 150, 220].map(r => `<circle cx="240" cy="240" r="${r}" fill="none" stroke="#3d7a74" stroke-width="2"/>`).join("") + `<path d="M20 240H460M240 20V460" stroke="#2b5b58" stroke-width="2"/><g id="blips"></g>`;
+
 const show = s => {
   const T = s.trades, won = T.filter(t => t.pnl > 0).length, o = s.open, mins = Math.round((Date.now() - s.updated) / 6e4);
+  const coins = Object.entries(s.coins).map(([c, d]) => ({ c, d, ...read(d) }));
   $("bal").textContent = usd(s.balance);
   $("sum").textContent = T.length ? `${usd(s.pnl, 1)} from ${T.length} finished trade${T.length > 1 ? "s" : ""}, ${won} won.` : "No finished trades yet.";
   $("fresh").textContent = `Last check ${when(s.updated)}.` + (mins > 150 ? " Checks look late: see the Actions tab on GitHub." : "");
-  $("left").textContent = usd(s.left); $("bar").style.width = 100 * s.left / s.limit + "%";
-  $("pos").textContent = s.halted ? "Loss limit used up. The bot has stopped." : o ? `Open: ${o.long ? "bought" : "shorted"} ${o.coin} at ${px(o.entry)}, stop ${px(o.stop)}, ${usd(o.live, 1)} at the last check.` : "No position open.";
-  $("coins").innerHTML = Object.entries(s.coins).map(([c, d]) => `<div><h3><span>${esc(c)}</span><span>${px(d.price)}</span></h3><p><b>Scanner</b> ${d.trend >= .3 ? "rising" : d.trend <= -.3 ? "falling" : "flat"} (${(+d.trend).toFixed(2)})</p><p><b>Funding</b> ${esc(d.funding)}</p><p><b>Book</b> ${esc(d.book)}</p><p><b>Flow</b> ${esc(d.flow)}</p></div>`).join("");
-  $("trades").innerHTML = [...T].reverse().map(t => `<article><b>${name(t)}</b><span class="pnl ${t.pnl < 0 ? "down" : "up"}">${usd(t.pnl, 1)}</span><p>In at ${px(t.entry)} on ${when(t.opened)}, stop ${px(t.stop)}. Out at ${px(t.exit)} on ${when(t.closed)}: ${esc(t.result)}. Planned loss ${usd(t.risk)}.</p><p class="soft">Why: ${esc(t.why)}</p></article>`).join("") || "<p>Trades show up here with the reason for each one. Many checks without a trade is normal.</p>";
+  $("gauge").innerHTML = arc(1, "#28504f") + arc(Math.min(1, s.left / s.limit), "var(--orange)") + `<text x="180" y="168" text-anchor="middle" font-size="52">${usd(s.left)}</text>`;
+  $("limit").textContent = `left of your ${usd(s.limit)} loss limit before the bot shuts down for good`;
+  $("blips").innerHTML = coins.map(({ c, n, go, near }, i) => {
+    const [x, y] = at(ANGLE[c] ?? i * 90 + 45, go ? 50 : 95 + (1 - near) * 105);
+    return `<circle cx="${x}" cy="${y}" r="${go ? 15 : 10}" fill="var(${go ? "--orange" : "--mint"})"/><text x="${+x + 21}" y="${+y + 7}" font-size="22" stroke="#0a2022" stroke-width="6" paint-order="stroke">${esc(c)}</text>`;
+  }).join("");
+  if (s.halted) $("trip").innerHTML = "<h2>Grounded: loss limit used up</h2><p>The bot has stopped and won't open any more trades.</p>";
+  else if (o) {
+    const side = o.long ? 1 : -1, now = o.entry + side * o.live / o.size, goal = o.entry + side * 2 * o.risk / o.size;
+    const pos = v => Math.max(0, Math.min(100, (v - o.stop) / (goal - o.stop) * 100)), n = pos(now), tag = n < 20 ? "left:0" : n > 80 ? "right:0" : `left:${n}%;transform:translateX(-50%)`;
+    $("trip").innerHTML = `<h2>In flight: ${o.long ? "bought" : "shorted"} ${esc(o.coin)}, ${o.live < 0 ? "down" : "up"} ${usd(Math.abs(o.live))}</h2><div class="track"><i style="left:${pos(o.entry)}%"></i><b style="left:${n}%"></b><strong style="${tag}">${px(now)} at the last check</strong></div>`
+      + `<div class="ends"><span>Stop ${px(o.stop)}</span><span class="in" style="left:${pos(o.entry)}%">In at ${px(o.entry)}</span><span>Target ${px(goal)}</span></div><p>Opened ${when(o.opened)}, planned loss ${usd(o.risk)}. Why: ${esc(o.why)}.</p>`;
+  } else {
+    const b = [...coins].sort((x, y) => y.go - x.go || y.near - x.near)[0];
+    $("trip").innerHTML = `<h2>No trade in flight</h2>` + (b ? `<p>${esc(b.c)} is closest, with ${b.n} of 3 signals agreeing.</p>` : "");
+  }
+  $("coins").innerHTML = coins.map(({ c, d, v, side, n, go, blocked }) => `<div><div class="row"><h3>${esc(c)}</h3><span>${px(d.price)}</span></div><p class="agree ${go ? "go" : ""}">${blocked && n === 3 ? "Held back by funding" : go ? `Ready to ${side > 0 ? "buy" : "short"}` : `${n} of 3 agree`}</p>`
+    + ["Trend", "Book", "Flow"].map((l, i) => { const p = Math.min(1, Math.abs(v[i])) * 50; return `<div class="m"><span>${l}</span><div role="img" aria-label="${v[i].toFixed(2)}"><i style="left:${v[i] < 0 ? 50 - p : 50}%;width:${p}%;background:var(${v[i] < 0 ? "--orange" : "--mint"})"></i></div></div>`; }).join("")
+    + `<p class="soft">Funding: ${esc(d.funding)}</p><p class="soft">Book: ${esc(d.book)}</p><p class="soft">Flow: ${esc(d.flow)}</p></div>`).join("");
+  $("trades").innerHTML = [...T].reverse().map(t => `<article><b>${t.long ? "Bought" : "Shorted"} ${esc(t.coin)}</b><span class="pnl ${t.pnl < 0 ? "down" : "up"}">${usd(t.pnl, 1)}</span><p>${cap(t.result)}. In at ${px(t.entry)} on ${when(t.opened)}, out at ${px(t.exit)} on ${when(t.closed)}. Stop ${px(t.stop)}, planned loss ${usd(t.risk)}.</p><p class="soft">Why: ${esc(t.why)}</p></article>`).join("") || "<p style='margin-top:12px'>Finished trades land here with the reason for each one. Many checks without a trade is normal.</p>";
 };
 // GitHub Pages does not rebuild for the bot's own commits, so read the saved file straight from the repo
 const own = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || location.hostname;
