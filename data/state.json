@@ -3,13 +3,28 @@
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 196.74878748766594,
-  "pos": null,
-  "last": 1.2446821749999668,
-  "fill": 70.565
+  "cash": 196.53348544666594,
+  "pos": {
+   "coin": "ETH",
+   "size": -0.3037,
+   "entry": 1575.4
+  },
+  "last": -0.21530204100000003,
+  "fill": 1575.4
  },
- "checked": 1798224941389,
- "trade": null,
+ "checked": 1798225534715,
+ "trade": {
+  "size": 0.3037,
+  "limit": 1573.0,
+  "stop": 1584.9,
+  "risk": 4.999418290000029,
+  "coin": "ETH",
+  "long": false,
+  "opened": 1798225488896,
+  "entry": 1575.4,
+  "why": "trend -0.60; funding: longs pay shorts 0.0009%/hour; book: imbalance -0.18, no walls; flow: sellers in control -0.17, $476,006 traded, price -0.03%",
+  "seen": true
+ },
  "cooldown": 1798202854.9569151,
  "trades": [
   {

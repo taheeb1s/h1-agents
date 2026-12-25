@@ -4,3 +4,5 @@
 {"time": "2026-12-24 22:56:12", "event": "PLAN", "text": "LONG HYPE 4.85, stop 69.525, planned loss $4.99. Why: trend +0.82; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.15, ask wall 604.15 @ 70.296; flow: buyers in control +0.39, $2,065,021 traded, price +0.07%", "plan": {"size": 4.85, "limit": 70.35, "stop": 69.525, "risk": 4.990722749999945, "coin": "HYPE", "long": true, "opened": 1798152972935}}
 {"time": "2026-12-24 22:56:13", "event": "OPEN", "text": "LONG HYPE 4.85 at 70.245, stop 69.525"}
 {"time": "2026-12-25 12:32:34", "event": "CLOSE", "text": "HYPE +1.24 USD. Reason: held too long. Loss limit left: $46.75", "pnl": 1.2446821749999668}
+{"time": "2026-12-25 19:04:48", "event": "PLAN", "text": "SHORT ETH 0.3037, stop 1584.9, planned loss $5.00. Why: trend -0.60; funding: longs pay shorts 0.0009%/hour; book: imbalance -0.18, no walls; flow: sellers in control -0.17, $476,006 traded, price -0.03%", "plan": {"size": 0.3037, "limit": 1573.0, "stop": 1584.9, "risk": 4.999418290000029, "coin": "ETH", "long": false, "opened": 1798225488896}}
+{"time": "2026-12-25 19:04:49", "event": "OPEN", "text": "SHORT ETH 0.3037 at 1575.4, stop 1584.9"}
