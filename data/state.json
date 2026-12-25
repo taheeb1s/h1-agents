@@ -1,31 +1,16 @@
 {
- "pnl": -3.2512125123340594,
+ "pnl": -7.531366372551028,
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 196.53348544666594,
-  "pos": {
-   "coin": "ETH",
-   "size": -0.3037,
-   "entry": 1575.4
-  },
-  "last": -0.21530204100000003,
-  "fill": 1575.4
+  "cash": 192.46863362744898,
+  "pos": null,
+  "last": -4.280153860216968,
+  "fill": 1588.0698
  },
- "checked": 1798233628233,
- "trade": {
-  "size": 0.3037,
-  "limit": 1573.0,
-  "stop": 1584.9,
-  "risk": 4.999418290000029,
-  "coin": "ETH",
-  "long": false,
-  "opened": 1798225488896,
-  "entry": 1575.4,
-  "why": "trend -0.60; funding: longs pay shorts 0.0009%/hour; book: imbalance -0.18, no walls; flow: sellers in control -0.17, $476,006 traded, price -0.03%",
-  "seen": true
- },
- "cooldown": 1798202854.9569151,
+ "checked": 1798235688538,
+ "trade": null,
+ "cooldown": 1798236037.2973156,
  "trades": [
   {
    "coin": "BTC",
@@ -54,6 +39,20 @@
    "pnl": 1.2446821749999668,
    "result": "held too long",
    "why": "trend +0.82; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.15, ask wall 604.15 @ 70.296; flow: buyers in control +0.39, $2,065,021 traded, price +0.07%"
+  },
+  {
+   "coin": "ETH",
+   "long": false,
+   "size": 0.3037,
+   "entry": 1575.4,
+   "stop": 1584.9,
+   "risk": 4.999418290000029,
+   "opened": 1798225488896,
+   "closed": 1798234020000,
+   "exit": 1588.0698,
+   "pnl": -4.280153860216968,
+   "result": "stop hit",
+   "why": "trend -0.60; funding: longs pay shorts 0.0009%/hour; book: imbalance -0.18, no walls; flow: sellers in control -0.17, $476,006 traded, price -0.03%"
   }
  ]
 }
