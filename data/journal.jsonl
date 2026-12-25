@@ -9,3 +9,4 @@
 {"time": "2026-12-25 21:45:37", "event": "CLOSE", "text": "ETH -4.28 USD. Reason: stop hit. Loss limit left: $42.47", "pnl": -4.280153860216968}
 {"time": "2026-12-25 22:09:52", "event": "PLAN", "text": "LONG HYPE 6.82, stop 69.958, planned loss $5.00. Why: trend +0.91; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.38, bid wall 971.74 @ 70.37, ask wall 163.52 @ 70.38; flow: buyers in control +0.33, $529,608 traded, price +0.13%", "plan": {"size": 6.82, "limit": 70.486, "stop": 69.958, "risk": 4.995032108000039, "coin": "HYPE", "long": true, "opened": 1798236592316}}
 {"time": "2026-12-25 22:09:52", "event": "OPEN", "text": "LONG HYPE 6.82 at 70.3926, stop 69.958"}
+{"time": "2026-12-25 23:43:52", "event": "CLOSE", "text": "HYPE -4.35 USD. Reason: stop hit. Loss limit left: $38.12", "pnl": -4.348653775795956}
