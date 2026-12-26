@@ -3,13 +3,28 @@
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 179.49162119549908,
-  "pos": null,
-  "last": -4.292099816117935,
-  "fill": 0.049358519999999996
+  "cash": 179.2756140314991,
+  "pos": {
+   "coin": "HYPE",
+   "size": 6.86,
+   "entry": 69.97316618075801
+  },
+  "last": -0.216007164,
+  "fill": 69.97316618075801
  },
- "checked": 1798303031473,
- "trade": null,
+ "checked": 1798303600233,
+ "trade": {
+  "size": 6.86,
+  "limit": 70.078,
+  "stop": 69.553,
+  "risk": 4.99563173200004,
+  "coin": "HYPE",
+  "long": true,
+  "opened": 1798303433312,
+  "entry": 69.97316618075801,
+  "why": "trend +0.64; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.68, bid wall 240.08 @ 69.957, ask wall 53.2 @ 69.99; flow: buyers in control +0.64, $890,861 traded, price +0.07%",
+  "seen": true
+ },
  "cooldown": 1798303381.570833,
  "trades": [
   {
