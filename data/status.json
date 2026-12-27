@@ -1,50 +1,50 @@
 {
- "updated": 1798390891686,
+ "updated": 1798395375654,
  "started": 1798135638719,
  "account": 200.0,
  "limit": 50.0,
  "halted": false,
- "balance": 171.0351976066891,
+ "balance": 174.0511976066891,
  "pnl": -28.078808777310915,
  "left": 21.921191222689085,
  "coins": {
   "BTC": {
-   "price": 49868.0,
-   "trend": 0.2990493424958731,
-   "book": "imbalance +0.15, bid wall 47.1192 @ 49869, ask wall 8.87716 @ 49883",
-   "book_score": 0.154735715962406,
+   "price": 50193.0,
+   "trend": 0.7804885321681511,
+   "book": "imbalance -0.06, bid wall 20.3329 @ 50178, ask wall 18.7803 @ 50196",
+   "book_score": -0.05636382017101943,
    "funding": "longs pay shorts 0.0013%/hour",
    "funding_score": -0.0,
    "flow": "buyers pushing but price is not following",
    "flow_score": 0.0
   },
   "ETH": {
-   "price": 1593.58,
-   "trend": 0.17691417031631787,
-   "book": "imbalance -0.12, no walls",
-   "book_score": -0.1179045826164715,
-   "funding": "longs pay shorts 0.0005%/hour",
-   "funding_score": 0.149408,
-   "flow": "buyers pushing but price is not following",
-   "flow_score": 0.0
-  },
-  "HYPE": {
-   "price": 69.5337,
-   "trend": 0.47170608006990333,
-   "book": "imbalance -0.60, bid wall 158.67 @ 69.534, ask wall 333.05 @ 69.539",
-   "book_score": -0.5974087109113602,
+   "price": 1608.1,
+   "trend": 0.8358628768766073,
+   "book": "imbalance -0.16, bid wall 622.074 @ 1606.4",
+   "book_score": -0.1559766496533548,
    "funding": "longs pay shorts 0.0013%/hour",
    "funding_score": -0.0,
-   "flow": "buyers pushing but price is not following",
-   "flow_score": 0.0
+   "flow": "sellers in control -0.09, $1,674,669 traded, price -0.04%",
+   "flow_score": -0.09174042841819055
+  },
+  "HYPE": {
+   "price": 70.223,
+   "trend": 0.9811913827234835,
+   "book": "imbalance -0.00, bid wall 141.34 @ 70.223, ask wall 291.03 @ 70.238",
+   "book_score": -0.0036977065658272737,
+   "funding": "longs pay shorts 0.0013%/hour",
+   "funding_score": -0.0,
+   "flow": "sellers in control -0.26, $2,697,615 traded, price -0.10%",
+   "flow_score": -0.26067844351560826
   },
   "DOGE": {
-   "price": 0.048456,
-   "trend": -0.22436705660913225,
-   "book": "imbalance +0.21, bid wall 712513 @ 0.04844, ask wall 521060 @ 0.048466",
-   "book_score": 0.2055649789822013,
-   "funding": "shorts pay longs 0.0006%/hour",
-   "funding_score": 0.36315,
+   "price": 0.049132,
+   "trend": 0.6181964165906426,
+   "book": "imbalance +0.23, bid wall 688729 @ 0.049122, ask wall 368249 @ 0.049156",
+   "book_score": 0.2257910148181703,
+   "funding": "longs pay shorts 0.0006%/hour",
+   "funding_score": 0.139712,
    "flow": "buyers pushing but price is not following",
    "flow_score": 0.0
   }
@@ -60,7 +60,7 @@
   "entry": 49941.0,
   "why": "trend +0.33; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.17, bid wall 23.4419 @ 49927, ask wall 6.72743 @ 49961; flow: buyers in control +0.86, $6,457,872 traded, price +0.09%",
   "seen": true,
-  "live": -0.67744
+  "live": 2.33856
  },
  "trades": [
   {
