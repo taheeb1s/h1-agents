@@ -3,13 +3,28 @@
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 168.4059587746891,
-  "pos": null,
-  "last": -3.5152324480000003,
-  "fill": 49607.0
+  "cash": 168.23663770308912,
+  "pos": {
+   "coin": "DOGE",
+   "size": -7836.0,
+   "entry": 0.048018
+  },
+  "last": -0.16932107159999998,
+  "fill": 0.048018
  },
- "checked": 1798406978395,
- "trade": null,
+ "checked": 1798418295805,
+ "trade": {
+  "size": 7836.0,
+  "limit": 0.047946,
+  "stop": 0.048445,
+  "risk": 4.999708082399995,
+  "coin": "DOGE",
+  "long": false,
+  "opened": 1798418062268,
+  "entry": 0.048018,
+  "why": "trend -0.84; funding: shorts pay longs 0.0005%/hour; book: imbalance -0.41, bid wall 210750 @ 0.047998, ask wall 471509 @ 0.048021; flow: sellers in control -0.55, $9,156 traded, price -0.11%",
+  "seen": true
+ },
  "cooldown": 1798407448.859823,
  "trades": [
   {
