@@ -1,31 +1,16 @@
 {
- "pnl": -31.594041225310914,
+ "pnl": -21.92876746643676,
  "started": 1798135638719,
  "limit": 50.0,
  "paper": {
-  "cash": 168.23663770308912,
-  "pos": {
-   "coin": "DOGE",
-   "size": -7836.0,
-   "entry": 0.048018
-  },
-  "last": -0.16932107159999998,
-  "fill": 0.048018
+  "cash": 178.07123253356326,
+  "pos": null,
+  "last": 9.665273758874156,
+  "fill": 0.0467419132
  },
- "checked": 1798421473620,
- "trade": {
-  "size": 7836.0,
-  "limit": 0.047946,
-  "stop": 0.048445,
-  "risk": 4.999708082399995,
-  "coin": "DOGE",
-  "long": false,
-  "opened": 1798418062268,
-  "entry": 0.048018,
-  "why": "trend -0.84; funding: shorts pay longs 0.0005%/hour; book: imbalance -0.41, bid wall 210750 @ 0.047998, ask wall 471509 @ 0.048021; flow: sellers in control -0.55, $9,156 traded, price -0.11%",
-  "seen": true
- },
- "cooldown": 1798407448.859823,
+ "checked": 1798446623552,
+ "trade": null,
+ "cooldown": 1798446972.1478002,
  "trades": [
   {
    "coin": "BTC",
@@ -152,6 +137,20 @@
    "pnl": -3.5152324480000003,
    "result": "price through stop, position still open",
    "why": "trend +0.33; funding: longs pay shorts 0.0013%/hour; book: imbalance +0.17, bid wall 23.4419 @ 49927, ask wall 6.72743 @ 49961; flow: buyers in control +0.86, $6,457,872 traded, price +0.09%"
+  },
+  {
+   "coin": "DOGE",
+   "long": false,
+   "size": 7836.0,
+   "entry": 0.048018,
+   "stop": 0.048445,
+   "risk": 4.999708082399995,
+   "opened": 1798418062268,
+   "closed": 1798443840000,
+   "exit": 0.0467419132,
+   "pnl": 9.665273758874156,
+   "result": "hit 2x target",
+   "why": "trend -0.84; funding: shorts pay longs 0.0005%/hour; book: imbalance -0.41, bid wall 210750 @ 0.047998, ask wall 471509 @ 0.048021; flow: sellers in control -0.55, $9,156 traded, price -0.11%"
   }
  ]
 }
