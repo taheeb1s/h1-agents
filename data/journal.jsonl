@@ -30,3 +30,4 @@
 {"time": "2026-12-28 08:21:12", "event": "CLOSE", "text": "DOGE +9.67 USD. Reason: hit 2x target. Loss limit left: $28.07", "pnl": 9.665273758874156}
 {"time": "2026-12-28 18:15:32", "event": "PLAN", "text": "SHORT HYPE 6.27, stop 68.299, planned loss $5.00. Why: trend -0.36; funding: longs pay shorts 0.0013%/hour; book: imbalance -0.20, bid wall 882.66 @ 67.8, ask wall 881.29 @ 67.801; flow: sellers in control -0.55, $1,012,091 traded, price -0.20%", "plan": {"size": 6.27, "limit": 67.698, "stop": 68.299, "risk": 4.9992227340000825, "coin": "HYPE", "long": false, "opened": 1798481732934}}
 {"time": "2026-12-28 18:15:33", "event": "OPEN", "text": "SHORT HYPE 6.27 at 67.8, stop 68.299"}
+{"time": "2026-12-28 19:51:03", "event": "CLOSE", "text": "HYPE -3.55 USD. Reason: price through stop, position still open. Loss limit left: $24.52", "pnl": -3.5503702575000604}

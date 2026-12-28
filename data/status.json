@@ -1,67 +1,55 @@
 {
- "updated": 1798485815485,
+ "updated": 1798487733146,
  "started": 1798135638719,
  "account": 200.0,
  "limit": 50.0,
  "halted": false,
- "balance": 174.9957348335632,
- "pnl": -21.92876746643676,
- "left": 28.07123253356324,
+ "balance": 174.52086227606318,
+ "pnl": -25.47913772393682,
+ "left": 24.52086227606318,
  "coins": {
   "BTC": {
-   "price": 48538.0,
-   "trend": 0.06674156815793243,
-   "book": "imbalance +0.37, bid wall 43.5229 @ 48538, ask wall 27.6408 @ 48558",
-   "book_score": 0.3720324682609451,
+   "price": 48550.0,
+   "trend": 0.07417121617916007,
+   "book": "imbalance -0.25, bid wall 15.9473 @ 48532, ask wall 43.029 @ 48568",
+   "book_score": -0.254586051173342,
    "funding": "longs pay shorts 0.0013%/hour",
    "funding_score": -0.0,
-   "flow": "buyers in control +0.29, $10,776,003 traded, price +0.06%",
-   "flow_score": 0.29045898226133127
+   "flow": "buyers in control +0.49, $10,386,733 traded, price +0.06%",
+   "flow_score": 0.49025809607937354
   },
   "ETH": {
-   "price": 1546.16,
-   "trend": 0.14539776827993747,
-   "book": "imbalance +0.06, no walls",
-   "book_score": 0.06413568388974264,
-   "funding": "longs pay shorts 0.0009%/hour",
-   "funding_score": 0.071454,
+   "price": 1547.79,
+   "trend": 0.31532385798868934,
+   "book": "imbalance -0.01, ask wall 973.532 @ 1548.5",
+   "book_score": -0.012307789376909932,
+   "funding": "longs pay shorts 0.0008%/hour",
+   "funding_score": 0.097458,
    "flow": "sellers pushing but price is not following",
    "flow_score": 0.0
   },
   "HYPE": {
-   "price": 68.26,
-   "trend": -0.4944732447874765,
-   "book": "imbalance +0.01, bid wall 182.52 @ 68.233, ask wall 627.83 @ 68.283",
-   "book_score": 0.011179842346830995,
+   "price": 68.259,
+   "trend": -0.3668453665547673,
+   "book": "imbalance +0.20, bid wall 350.59 @ 68.233, ask wall 290.68 @ 68.283",
+   "book_score": 0.19779948464277428,
    "funding": "longs pay shorts 0.0013%/hour",
    "funding_score": -0.0,
-   "flow": "sellers pushing but price is not following",
-   "flow_score": 0.0
+   "flow": "sellers in control -0.33, $632,806 traded, price -0.03%",
+   "flow_score": -0.32894703619911986
   },
   "DOGE": {
-   "price": 0.047139,
-   "trend": -0.013686720494186271,
-   "book": "imbalance -0.10, bid wall 880455 @ 0.047121, ask wall 660349 @ 0.047154",
-   "book_score": -0.10294485387360515,
-   "funding": "longs pay shorts 0.0001%/hour",
-   "funding_score": 0.222186,
+   "price": 0.046926,
+   "trend": -0.18094328859811543,
+   "book": "imbalance -0.11, bid wall 372733 @ 0.046901, ask wall 474255 @ 0.046942",
+   "book_score": -0.11475177634024397,
+   "funding": "longs pay shorts 0.0002%/hour",
+   "funding_score": 0.216566,
    "flow": "not enough trades seen yet",
    "flow_score": 0.0
   }
  },
- "open": {
-  "size": 6.27,
-  "limit": 67.698,
-  "stop": 68.299,
-  "risk": 4.9992227340000825,
-  "coin": "HYPE",
-  "long": false,
-  "opened": 1798481732934,
-  "entry": 67.8,
-  "why": "trend -0.36; funding: longs pay shorts 0.0013%/hour; book: imbalance -0.20, bid wall 882.66 @ 67.8, ask wall 881.29 @ 67.801; flow: sellers in control -0.55, $1,012,091 traded, price -0.20%",
-  "seen": true,
-  "live": -2.8842000000000496
- },
+ "open": null,
  "trades": [
   {
    "coin": "BTC",
@@ -202,6 +190,20 @@
    "pnl": 9.665273758874156,
    "result": "hit 2x target",
    "why": "trend -0.84; funding: shorts pay longs 0.0005%/hour; book: imbalance -0.41, bid wall 210750 @ 0.047998, ask wall 471509 @ 0.048021; flow: sellers in control -0.55, $9,156 traded, price -0.11%"
+  },
+  {
+   "coin": "HYPE",
+   "long": false,
+   "size": 6.27,
+   "entry": 67.8,
+   "stop": 68.299,
+   "risk": 4.9992227340000825,
+   "opened": 1798481732934,
+   "closed": 1798487463583,
+   "exit": 68.305,
+   "pnl": -3.5503702575000604,
+   "result": "price through stop, position still open",
+   "why": "trend -0.36; funding: longs pay shorts 0.0013%/hour; book: imbalance -0.20, bid wall 882.66 @ 67.8, ask wall 881.29 @ 67.801; flow: sellers in control -0.55, $1,012,091 traded, price -0.20%"
   }
  ]
 }
