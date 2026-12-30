@@ -33,3 +33,4 @@
 {"time": "2026-12-28 19:51:03", "event": "CLOSE", "text": "HYPE -3.55 USD. Reason: price through stop, position still open. Loss limit left: $24.52", "pnl": -3.5503702575000604}
 {"time": "2026-12-29 17:56:22", "event": "PLAN", "text": "SHORT HYPE 4.77, stop 65.938, planned loss $4.99. Why: trend -0.34; funding: shorts pay longs 0.0004%/hour; book: imbalance -0.17, bid wall 1043.6 @ 65.168, ask wall 261.24 @ 65.209; flow: sellers in control -0.18, $30,111,799 traded, price -0.06%", "plan": {"size": 4.77, "limit": 65.08, "stop": 65.938, "risk": 4.992911640000019, "coin": "HYPE", "long": false, "opened": 1798566982655}}
 {"time": "2026-12-29 17:56:22", "event": "OPEN", "text": "SHORT HYPE 4.77 at 65.191, stop 65.938"}
+{"time": "2026-12-30 03:23:28", "event": "CLOSE", "text": "HYPE +0.47 USD. Reason: held too long. Loss limit left: $24.99", "pnl": 0.46936203749998306}
