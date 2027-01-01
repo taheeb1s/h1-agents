@@ -42,3 +42,4 @@
 {"time": "2027-01-01 01:50:54", "event": "CLOSE", "text": "HYPE -4.46 USD. Reason: stop hit. Loss limit left: $30.18", "pnl": -4.4569334560399145}
 {"time": "2027-01-01 09:04:23", "event": "PLAN", "text": "LONG BTC 0.00971, stop 49125, planned loss $5.00. Why: trend +0.68; funding: longs pay shorts 0.0010%/hour; book: imbalance +0.27, bid wall 35.9542 @ 49415, ask wall 16.7888 @ 49436; flow: buyers in control +0.21, $463,946 traded, price +0.09%", "plan": {"size": 0.00971, "limit": 49496.0, "stop": 49125.0, "risk": 4.996167864, "coin": "BTC", "long": true, "opened": 1798794263794}}
 {"time": "2027-01-01 09:04:23", "event": "OPEN", "text": "LONG BTC 0.00971 at 49422, stop 49125"}
+{"time": "2027-01-01 17:14:26", "event": "CLOSE", "text": "BTC -4.27 USD. Reason: stop hit. Loss limit left: $25.91", "pnl": -4.268049313125}
